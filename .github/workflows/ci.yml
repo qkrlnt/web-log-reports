@@ -76,9 +76,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-dejavu-core
       - name: Unit and integration tests with coverage
-        run: |
-          mkdir -p reports
-          python -m pytest --cov=web_log_reports --cov-branch --cov-report=term-missing --cov-report=xml:reports/coverage.xml --cov-report=html:reports/htmlcov --cov-fail-under=80 --junitxml=reports/junit.xml
+        run: >-
+          python -m pytest --cov=web_log_reports --cov-branch --cov-report=term-missing
+          --cov-report=xml:reports/coverage.xml --cov-report=html:reports/htmlcov
+          --cov-fail-under=80 --junitxml=reports/junit.xml
+          --html=reports/tests.html --self-contained-html
       - name: Collect quality metrics
         if: ${{ always() }}
         run: python scripts/collect_metrics.py
@@ -113,6 +115,7 @@ jobs:
       - name: Run Docker Compose and browser tests
         run: >-
           python -m pytest e2e --junitxml=reports/e2e/junit.xml
+          --html=reports/e2e/tests.html --self-contained-html
           --tracing=retain-on-failure --screenshot=only-on-failure
           --output=reports/e2e/browser
       - name: Upload end-to-end reports

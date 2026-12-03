@@ -125,7 +125,7 @@ Invoke-WebRequest -Uri http://127.0.0.1:8000/report.pdf -UseBasicParsing -OutFil
 python -m ruff check src tests scripts e2e
 python -m ruff format --check src tests scripts e2e
 New-Item -ItemType Directory -Force reports
-python -m pytest --cov=web_log_reports --cov-branch --cov-report=term-missing --cov-report=xml:reports/coverage.xml --cov-report=html:reports/htmlcov --cov-fail-under=80 --junitxml=reports/junit.xml
+python -m pytest --cov=web_log_reports --cov-branch --cov-report=term-missing --cov-report=xml:reports/coverage.xml --cov-report=html:reports/htmlcov --cov-fail-under=80 --junitxml=reports/junit.xml --html=reports/tests.html --self-contained-html
 python scripts/collect_metrics.py
 python -m build --no-isolation
 ```
@@ -141,6 +141,12 @@ python -m build --no-isolation
 Порог pytest-cov 80% относится к совокупному покрытию строк и ветвей.
 Отдельные проценты строк и ветвей берутся из Coverage XML.
 
+`reports/tests.html` содержит список тестов, статусы, время и подробности ошибок.
+Его можно открыть в браузере локально или скачать из артефакта `quality-reports-…`.
+Отдельный отчёт `reports/htmlcov/index.html` показывает покрытие кода.
+В изолированных тестах HTTP-обработчиков моки заменяют хранилище, расчёт
+статистики и генератор PDF там, где проверяется вызов этих компонентов.
+
 ### Сквозные проверки
 
 Запусти Docker Desktop и выполни команды из корня проекта в активном окружении Python.
@@ -148,7 +154,7 @@ python -m build --no-isolation
 ```powershell
 python -m pip install -e '.[dev,e2e]'
 python -m playwright install chromium
-python -m pytest e2e --junitxml=reports/e2e/junit.xml --tracing=retain-on-failure --screenshot=only-on-failure --output=reports/e2e/browser
+python -m pytest e2e --junitxml=reports/e2e/junit.xml --html=reports/e2e/tests.html --self-contained-html --tracing=retain-on-failure --screenshot=only-on-failure --output=reports/e2e/browser
 ```
 
 Установленный Chrome можно выбрать через `--browser-channel chrome` вместо скачивания Chromium.
@@ -161,7 +167,8 @@ python -m pytest e2e --junitxml=reports/e2e/junit.xml --tracing=retain-on-failur
 и пустую выборку. Для браузера используется датированный тестовый журнал,
 чтобы итоговые цифры можно было сверить с ожидаемыми значениями.
 
-Результаты сохраняются в `reports/e2e/junit.xml`, журналы Compose — в `reports/e2e/`.
+Результаты сохраняются в `reports/e2e/tests.html` и `reports/e2e/junit.xml`,
+журналы Compose — в `reports/e2e/`.
 При сбое браузера там же сохраняются снимок и трасса Playwright. В GitHub Actions
 эти файлы публикует задача `end-to-end` в артефакте `e2e-reports-…`.
 
