@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Отчёт по журналу веб-сервера</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script defer src="/app.js"></script>
+</head>
+<body>
+    <main class="workspace">
+        <header class="intro">
+            <h1>Отчёт по журналу веб-сервера</h1>
+            <p>Выберите период, чтобы посмотреть сводку и скачать PDF.</p>
+        </header>
+
+        <section class="panel" aria-labelledby="period-title">
+            <header class="section-heading">
+                <h2 id="period-title">Период отчёта</h2>
+                <p id="time-zone" class="time-zone"></p>
+            </header>
+            <form id="period-form">
+                <fieldset id="period-fields" disabled aria-labelledby="period-title" aria-describedby="time-zone">
+                    <div class="period-grid">
+                        <label for="start-date">Начало периода
+                            <input id="start-date" type="datetime-local" step="1" required>
+                        </label>
+                        <label for="end-date">Конец периода
+                            <input id="end-date" type="datetime-local" step="1" required>
+                        </label>
+                    </div>
+                    <div class="actions">
+                        <button type="submit" class="primary">Показать сводку</button>
+                        <button type="button" class="secondary" id="report-button" disabled>Скачать PDF</button>
+                    </div>
+                </fieldset>
+            </form>
+            <p id="status" class="message" role="status">Загружаем период журнала…</p>
+        </section>
+
+        <section class="summary" aria-labelledby="results-title">
+            <h2 id="results-title">Сводка за период</h2>
+            <dl class="metrics" aria-live="polite">
+                <div><dt>Всего запросов</dt><dd id="requests">—</dd></div>
+                <div><dt>Ошибки HTTP 4xx и 5xx</dt><dd id="errors">—</dd></div>
+                <div><dt>Доля ошибок</dt><dd id="error-rate">—</dd></div>
+                <div><dt>Объём ответов, байт</dt><dd id="bytes-sent">—</dd></div>
+            </dl>
+        </section>
+    </main>
+</body>
+</html>

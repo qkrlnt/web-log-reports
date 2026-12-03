@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Web server log analysis and report generation"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["fastapi==0.115.6", "uvicorn==0.34.0"]
+dependencies = ["fastapi==0.115.6", "uvicorn==0.34.0", "Jinja2==3.1.6", "WeasyPrint==70.0"]
 
 [project.optional-dependencies]
 dev = [
@@ -16,9 +16,13 @@ dev = [
   "ruff==0.9.2", "radon==6.0.1", "build==1.2.2.post1",
   "setuptools==75.8.0", "wheel==0.45.1",
 ]
+e2e = ["playwright==1.65.3", "pytest-playwright==0.10.0", "pypdf==7.2.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+web_log_reports = ["templates/*.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
