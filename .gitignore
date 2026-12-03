@@ -13,3 +13,4 @@ build/
 .env
 *.log
 !tests/fixtures/*.log
+access-report.pdf

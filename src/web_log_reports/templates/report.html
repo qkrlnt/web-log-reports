@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Отчёт по журналу веб-сервера</title>
+  <style>
+    @page { size: A4; margin: 24mm 22mm; }
+    body { margin: 0; font: 11pt/1.5 "DejaVu Sans", sans-serif; color: #23392d; }
+    h1 { margin: 0 0 5mm; font-size: 23pt; line-height: 1.2; }
+    p { margin: 0 0 8mm; color: #4c6254; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #d3e1d5; padding: 3mm 4mm; }
+    th { background: #2d6048; color: #fff; font-weight: 600; text-align: left; }
+    tbody tr:nth-child(even) { background: #eef4ed; }
+    th:last-child, td:last-child { width: 29%; text-align: right; }
+    .note { margin: 5mm 0 0; font-size: 9.5pt; }
+  </style>
+</head>
+<body>
+  <h1>Отчёт по журналу веб-сервера</h1>
+  <p>
+    {% if start or end %}
+      Период
+      {% if start %}с {{ start.strftime('%d.%m.%Y %H:%M:%S UTC%z') }}{% endif %}
+      {% if end %}по {{ end.strftime('%d.%m.%Y %H:%M:%S UTC%z') }}{% endif %}
+    {% else %}
+      Сводка по всем доступным записям.
+    {% endif %}
+  </p>
+  <table>
+    <thead><tr><th scope="col">Показатель</th><th scope="col">Значение</th></tr></thead>
+    <tbody>
+      <tr><td>Всего запросов</td><td>{{ statistics.requests }}</td></tr>
+      <tr><td>Запросы с ошибками HTTP 4xx и 5xx</td><td>{{ statistics.errors }}</td></tr>
+      <tr><td>Доля запросов с ошибками</td><td>{{ ('%.2f'|format(statistics.error_rate_percent))|replace('.', ',') }} %</td></tr>
+      <tr><td>Объём ответов, байт</td><td>{{ statistics.bytes_sent }}</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Ответы с неизвестным размером учитываются как 0 байт.</p>
+</body>
+</html>
